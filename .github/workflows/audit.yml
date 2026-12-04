@@ -1,0 +1,50 @@
+# Checks the cask before it reaches main: a release pushes the new cask to a
+# release/* branch, waits for this run and only then moves main to the same
+# commit. The cask is tapped from this checkout, styled, audited against the
+# live release files, installed and removed with its zap list.
+name: audit
+
+on:
+  push:
+    branches: ["release/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Homebrew loads a non-official tap's cask only once it is trusted.
+      # `brew install` of the full name trusts it on its own; audit does not.
+      - name: Tap this checkout
+        run: |
+          brew tap vortilis/tap "$GITHUB_WORKSPACE"
+          brew trust --cask vortilis/tap/vorpilot
+
+      # The cask file only: styling the whole tap also lints its shell files
+      # and needs shellcheck installed first.
+      - name: Style
+        run: brew style "$(brew --repository vortilis/tap)/Casks/vorpilot.rb"
+
+      - name: Audit
+        run: brew audit --cask --strict --online vortilis/tap/vorpilot
+
+      - name: Install
+        run: |
+          brew install --cask vortilis/tap/vorpilot
+          test -d /Applications/VorPilot.app
+
+      - name: Uninstall with zap
+        run: |
+          brew uninstall --cask --zap vorpilot
+          test ! -e /Applications/VorPilot.app
