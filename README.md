@@ -14,6 +14,8 @@ If you installed the app from the DMG before, Homebrew refuses to overwrite it. 
 brew install --cask --adopt vortilis/tap/vorpilot
 ```
 
+If this fails with `Operation not permitted`, macOS is keeping your terminal away from other apps: allow it in System Settings → Privacy & Security → App Management and run the command again, or move VorPilot to the Trash and install without `--adopt`. Your settings stay either way.
+
 To remove the app together with its settings, logs and caches:
 
 ```bash
