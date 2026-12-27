@@ -1,9 +1,9 @@
 cask "vorpilot" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.19.0"
-  sha256 arm:   "196680ff7f95a203dda28895df25a65165dbddb87120ed63a762233ba99c478e",
-         intel: "f90b6ac0a675632ca66f55cf621a62d9531ca361f65f99be6127c8b879eb06aa"
+  version "0.20.0"
+  sha256 arm:   "23da164948bfd8c95cdb7c559be6440c6c34aa5fe9db8482cc38265408c76e7f",
+         intel: "5f7ef158b4aaeb43affd64a1cb9d05ea298279dcd5c2e5f6e0da1c556f7ec358"
 
   url "https://github.com/vortilis/vorpilot/releases/download/v#{version}/vorpilot-darwin-#{arch}.dmg"
   name "VorPilot"
